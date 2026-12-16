@@ -1,0 +1,114 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { CITIES, NOTE_SOON, PHONE } from "../lib/data";
+---
+<Section id="format" class="section format" label="Як проходить навчання">
+  <div class="container format__grid">
+    <div class="format__main">
+      <h2 class="h2 format__title">Як проходить навчання: у школі вашого міста або онлайн</h2>
+      <p class="lead format__statement">Групи до 10 учнів, заняття по 90 хвилин. Програмування — раз на тиждень у вихідні, англійська — двічі на тиждень.</p>
+
+      <div class="format__cols">
+        <div class="format__city">
+          <h3 class="h3">У школі вашого міста</h3>
+          <p class="format__fact">157 шкіл у 117 містах</p>
+          <p class="muted">За даними школи. Адресу найближчої школи підкаже менеджер.</p>
+          <p><a class="contact-link num" href={PHONE.href}><PhoneIcon />{PHONE.label}</a></p>
+          <FutureLink note={NOTE_SOON} class="future-link--start">Знайти адресу школи</FutureLink>
+        </div>
+
+        <div class="format__online">
+          <h3 class="h3">Онлайн</h3>
+          <p>З будь-якого міста і країни.</p>
+          <p>Перехід з офлайн на онлайн — без зміни програми.</p>
+          <p class="muted">Для клієнтів за межами України діє окрема публічна оферта.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cities" data-cities>
+      <label class="cities__label" for="city-search">Знайдіть своє місто</label>
+      <input class="cities__input" id="city-search" type="search" autocomplete="address-level2" placeholder="Наприклад, Львів" aria-describedby="city-result" />
+      <p class="cities__result" id="city-result" data-city-result aria-live="polite"></p>
+      <button class="cities__toggle" type="button" data-city-toggle aria-expanded="false" aria-controls="city-list">Показати всі міста</button>
+      <ul class="cities__list" id="city-list" role="list">
+        {CITIES.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.format) { background: var(--color-surface); border-block: var(--line) solid var(--color-rule); }
+  .format__grid { display: grid; gap: var(--sp-6); }
+  .format__main { display: grid; gap: var(--sp-4); align-content: start; }
+  .format__statement { margin: 0; }
+  .format__cols { display: grid; gap: var(--sp-5); margin-top: var(--sp-2); }
+  .format__city, .format__online { display: grid; gap: var(--sp-2); align-content: start; justify-items: start; padding-top: var(--sp-4); border-top: 2px solid var(--color-field); }
+  .format__city p, .format__online p { margin: 0; }
+  .format__fact {
+    font: var(--fw-heavy) var(--fs-h2)/var(--lh-head) var(--font-display);
+    letter-spacing: var(--track-head);
+    color: var(--color-field);
+  }
+
+  .cities { display: grid; gap: var(--sp-1); align-content: start; }
+  .cities__label { font-weight: var(--fw-semi); }
+  .cities__input {
+    width: 100%;
+    max-width: 24rem;
+    min-height: 48px;
+    padding: var(--sp-2) var(--sp-3);
+    border: var(--line) solid var(--color-field-edge);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .cities__input:hover { border-color: var(--color-field); }
+  .cities__input::placeholder { color: var(--color-text-muted); }
+  .cities__result { margin: 0; font-weight: var(--fw-semi); }
+  .cities__result:empty { display: none; }
+  .cities__toggle { display: none; }
+  :global(.js) .cities__toggle {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-field);
+    font: var(--fw-semi) var(--fs-body)/1.2 var(--font-body);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  :global(.js) .cities__toggle:hover { color: var(--color-field-deep); }
+  .cities__list {
+    list-style: none;
+    margin: var(--sp-2) 0 0;
+    padding: 0;
+    columns: 2;
+    column-gap: var(--sp-4);
+    font-size: var(--fs-caption);
+    line-height: 1.75;
+  }
+  .cities__list li { break-inside: avoid; }
+
+  @media (min-width: 600px) {
+    .cities__list { columns: 3; }
+    .format__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-4); }
+  }
+  @media (min-width: 900px) {
+    :global(.js) .cities__toggle { display: none; }
+  }
+  @media (min-width: 1100px) {
+    .format__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-5); align-items: start; }
+    .cities { padding: var(--sp-4); border-radius: var(--radius); background: var(--color-bg); }
+    .cities__list { columns: 4; column-gap: var(--sp-3); }
+  }
+</style>

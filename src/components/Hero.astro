@@ -1,0 +1,150 @@
+---
+import PhoneIcon from "./PhoneIcon.astro";
+import { GROUPS, PHONE } from "../lib/data";
+const slots = Array.from({ length: 12 }, (_, i) => i);
+const startSlots = new Map(GROUPS.map((g) => [g.from - 1, g.start]));
+---
+<section id="hero" class="hero on-field" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__top">
+    <h1 id="hero-title" class="hero__title" data-rec="SEO-R006">Програмування та англійська для дітей <span class="nowrap">7–17&nbsp;років</span></h1>
+
+    <div class="hero__row">
+      <p class="lead hero__lead">Перший урок безкоштовний: оберіть вік дитини, і ми покажемо курси та рівень англійської саме для неї.</p>
+      <div class="hero__actions">
+        <a class="btn btn--lg" href="#trial">Записатися на безкоштовний урок</a>
+        <a class="contact-link num" href={PHONE.href}><PhoneIcon />{PHONE.label}</a>
+      </div>
+    </div>
+    </div>
+
+    <div class="hero__bottom">
+    <div class="scale" data-scale>
+      <p id="scale-label" class="scale__label">Скільки років дитині?</p>
+      <div class="scale__ticks axis" aria-hidden="true">
+        {slots.map((i) => (
+          <span class:list={["tick", { "tick--major": startSlots.has(i) }]}>
+            {startSlots.has(i) && <span class="tick__num num">{startSlots.get(i)}</span>}
+            {i === 11 && <span class="tick__num tick__num--end num">17</span>}
+          </span>
+        ))}
+      </div>
+      <div class="scale__track axis" data-age-track role="group" aria-labelledby="scale-label" data-rec="UX-R003">
+        <span class="scale__indicator" aria-hidden="true"></span>
+        {GROUPS.map((g) => (
+          <a class="seg" href={`#age-${g.key}`} data-age={g.key} style={`grid-column:${g.from} / ${g.to}`}>
+            <span class="seg__range num">{g.label}<span class="visually-hidden"> років</span></span>
+            <span class="seg__info">{g.itCount}, англійська {g.english}</span>
+          </a>
+        ))}
+      </div>
+      <p class="scale__now" data-scale-now aria-live="polite"></p>
+    </div>
+
+    <p class="hero__trust">З 2018 року. Освітня ліцензія КМДА № 424. 157 шкіл у 117 містах — за даними школи.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--sp-5); }
+  .hero__inner, .hero__top, .hero__bottom { display: grid; gap: var(--sp-4); }
+  .nowrap { white-space: nowrap; }
+  .hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-heavy);
+    font-size: var(--fs-h1);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--track-head);
+    max-width: 15ch;
+  }
+  .hero__row { display: grid; gap: var(--sp-4); }
+  .hero__lead { color: var(--color-on-field-muted); }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+  .hero__actions .btn { width: 100%; }
+  .btn--lg { min-height: 52px; padding-inline: var(--sp-3); }
+  .hero__actions .contact-link { color: var(--color-on-field); font-size: var(--fs-lead); }
+
+  /* Age scale */
+  .scale { display: grid; gap: var(--sp-1); margin-top: var(--sp-1); }
+  .scale__label { margin: 0; font-weight: var(--fw-semi); }
+  .scale__ticks { display: none; }
+  .scale__track {
+    position: relative;
+    isolation: isolate;
+    border: var(--line) solid var(--color-on-field-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .scale__indicator {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    transform-origin: left center;
+    transform: translateX(calc(var(--ind-s, 0) * 100% / 12)) scaleX(calc(var(--ind-w, 0) / 12));
+    transition: transform var(--dur-state) var(--ease-out);
+  }
+  .scale__track.no-slide .scale__indicator { transition: none; }
+  .seg {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 56px;
+    padding: var(--sp-1) 2px;
+    color: var(--color-on-field);
+    text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .seg + .seg { border-left: var(--line) solid var(--color-on-field-line); }
+  .seg:hover { background: var(--color-on-field-wash); }
+  .seg:active .seg__range { transform: scale(0.98); }
+  .seg:focus-visible { outline-offset: -4px; }
+  .seg[aria-current="true"] { color: var(--color-text); background: transparent; }
+  .seg__range {
+    font-family: var(--font-display);
+    font-weight: var(--fw-heavy);
+    font-size: 1.125rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform var(--dur-micro) var(--ease-out);
+  }
+  .seg__info { display: none; }
+  .scale__now { margin: 0; color: var(--color-on-field-muted); }
+  .scale__now:empty { display: none; }
+  .hero__trust { margin: 0; color: var(--color-on-field-muted); font-size: var(--fs-caption); }
+
+  @media (min-width: 400px) {
+    .seg__range { font-size: 1.375rem; }
+  }
+  @media (min-width: 768px) {
+    .hero { padding-block: var(--sp-6) var(--sp-5); }
+    .hero__actions .btn { width: auto; }
+    .btn--lg { font-size: var(--fs-lead); padding-inline: var(--sp-5); }
+    .scale__now { display: none; }
+    .scale__ticks { display: grid; height: 28px; align-items: end; }
+    .tick { position: relative; height: 6px; border-left: var(--line) solid var(--color-on-field-line); }
+    .tick--major { height: 14px; border-left-color: var(--color-on-field); }
+    .tick__num { position: absolute; bottom: calc(100% + 2px); left: 0; transform: translateX(-50%); font-size: var(--fs-caption); font-weight: var(--fw-semi); line-height: 1; }
+    .tick:first-child .tick__num { transform: none; }
+    .tick__num--end { left: auto; right: 0; bottom: calc(14px + 2px); transform: none; }
+    .tick:last-child::after { content: ""; position: absolute; right: 0; bottom: 0; height: 14px; border-right: var(--line) solid var(--color-on-field); }
+    .seg { justify-items: start; align-content: space-between; min-height: 132px; padding: var(--sp-3) var(--sp-3) var(--sp-2); gap: var(--sp-2); }
+    .seg__range { font-size: var(--fs-h2); }
+    .seg__info { display: block; font-size: var(--fs-body); line-height: 1.35; color: var(--color-on-field-muted); }
+    .seg[aria-current="true"] .seg__info { color: var(--color-text); }
+  }
+  @media (min-width: 1024px) {
+    .hero { display: grid; min-height: calc(100svh - var(--header-h)); padding-block: var(--sp-6) var(--sp-5); }
+    .hero__inner { align-content: center; row-gap: var(--sp-6); }
+    .seg { min-height: clamp(132px, 20svh, 220px); }
+    .hero__top { display: grid; gap: var(--sp-4); }
+    .hero__row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-5); }
+    .hero__actions { flex-wrap: nowrap; justify-content: flex-end; flex-direction: row-reverse; }
+    .hero__title { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scale__indicator { transition: none; }
+  }
+</style>

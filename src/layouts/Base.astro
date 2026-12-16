@@ -1,0 +1,45 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/site.css";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+// Public assets go through the base path: the publish step builds with --base /<name>/.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const font = (f: string) => `${base}fonts/${f}.woff2`;
+const fontFaces = `
+@font-face{font-family:"Fixel Display";src:url("${font("FixelDisplay-ExtraBold")}") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url("${font("FixelText-Regular")}") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url("${font("FixelText-SemiBold")}") format("woff2");font-weight:600;font-style:normal;font-display:swap}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#602B7A" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={font("FixelDisplay-ExtraBold")} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces}></style>
+    <slot name="head" />
+    <style is:global>
+      html, body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

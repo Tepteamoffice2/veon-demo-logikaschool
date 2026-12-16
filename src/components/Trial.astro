@@ -1,0 +1,109 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { EMAIL, GROUPS, NOTE_FORM, NOTE_SOON, PHONE } from "../lib/data";
+---
+<Section id="trial" class="section trial on-field" label="Перший урок безкоштовно">
+  <div class="container trial__grid">
+    <div class="trial__call">
+      <h2 class="h2">Перший урок&nbsp;— безкоштовно</h2>
+      <p class="trial__text">Зателефонуйте: менеджер підбере зручний час для безкоштовного уроку і розрахує вартість пакета від 4 до 40 занять.</p>
+      <a class="trial__phone num" href={PHONE.href}>{PHONE.label}</a>
+      <a class="contact-link" href={EMAIL.href}>{EMAIL.label}</a>
+    </div>
+
+    <form class="tform" data-no-send aria-labelledby="tform-title" novalidate>
+      <h3 class="h3" id="tform-title">Заявка на безкоштовний урок</h3>
+      <div class="tform__row">
+        <div class="field">
+          <label for="trial-name">Ім'я</label>
+          <input id="trial-name" name="name" type="text" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="trial-phone">Телефон</label>
+          <input id="trial-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="trial-age">Вік дитини</label>
+        <select id="trial-age" name="age">
+          <option value="">Оберіть вік</option>
+          {GROUPS.map((g) => <option value={g.key}>{g.label} років</option>)}
+        </select>
+      </div>
+      <fieldset class="field field--choice">
+        <legend>Напрям</legend>
+        <label class="choice"><input type="radio" name="direction" value="it" /> Програмування</label>
+        <label class="choice"><input type="radio" name="direction" value="en" /> Англійська</label>
+      </fieldset>
+      <div class="tform__send">
+        <button class="btn" type="button" aria-disabled="true" aria-describedby="tform-note">Надіслати заявку</button>
+        <p class="tform__note" id="tform-note">{NOTE_FORM}. Записатися можна за телефоном <a href={PHONE.href} class="num">{PHONE.label}</a>.</p>
+      </div>
+      <FutureLink note={NOTE_SOON} class="tform__policy future-link--start">Політика конфіденційності</FutureLink>
+    </form>
+  </div>
+</Section>
+
+<style>
+  .trial__grid { display: grid; gap: var(--sp-5); }
+  .trial__call { display: grid; gap: var(--sp-3); align-content: start; justify-items: start; }
+  .trial__text { margin: 0; max-width: 30em; font-size: var(--fs-lead); line-height: 1.45; color: var(--color-on-field-muted); }
+  .trial__phone {
+    display: inline-flex;
+    min-height: var(--tap);
+    align-items: center;
+    font: var(--fw-heavy) clamp(1.75rem, 1rem + 3vw, 3.5rem)/1.05 var(--font-display);
+    letter-spacing: var(--track-head);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+    white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .trial__phone:hover { color: var(--color-on-field); }
+
+  .tform {
+    --focus-ring: var(--color-field);
+    display: grid;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .tform__row { display: grid; gap: var(--sp-3); }
+  .field { display: grid; gap: var(--sp-1); min-width: 0; }
+  .field label, .field legend { font-weight: var(--fw-semi); }
+  .field input, .field select {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--sp-2) var(--sp-3);
+    border: var(--line) solid var(--color-field-edge);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .field input::placeholder { color: var(--color-text-muted); }
+  .field input:hover, .field select:hover { border-color: var(--color-field); }
+  .field--choice { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); }
+  .field--choice legend { width: 100%; margin-bottom: var(--sp-1); }
+  .field .choice { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--tap); font-weight: var(--fw-regular); cursor: pointer; }
+  .choice input { width: 20px; height: 20px; min-height: 0; accent-color: var(--color-field); }
+  .tform__send { display: grid; gap: var(--sp-2); justify-items: start; padding-top: var(--sp-1); }
+  .tform__note { margin: 0; font-size: var(--fs-caption); color: var(--color-text-muted); }
+  .tform__note a { color: var(--color-field); font-weight: var(--fw-semi); white-space: nowrap; }
+  .tform__note a:hover { color: var(--color-field-deep); }
+  .tform :global(.tform__policy) { justify-self: start; font-size: var(--fs-caption); color: var(--color-text-muted); }
+
+  @media (min-width: 600px) {
+    .tform { padding: var(--sp-5); }
+    .tform__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .trial__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-6); align-items: start; }
+  }
+</style>

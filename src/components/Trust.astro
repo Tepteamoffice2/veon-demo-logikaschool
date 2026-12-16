@@ -1,0 +1,51 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE_SOON } from "../lib/data";
+---
+<Section id="trust" class="section trust" label="Документи і досвід">
+  <div class="container">
+    <h2 class="h2">Документи і досвід</h2>
+    <div class="trust__grid">
+      <div class="trust__doc">
+        <p class="trust__num num">№ 424</p>
+        <div class="trust__docmeta">
+          <p class="trust__cap">Освітня ліцензія КМДА від 18.02.2022</p>
+          <FutureLink note={NOTE_SOON} class="future-link--start">Ліцензія</FutureLink>
+        </div>
+      </div>
+      <div class="trust__text">
+        <p>Logika навчає дітей з 2018 року. За даними школи, це 157 шкіл у 117 містах, понад 100 000 випускників і рейтинг 4.9 від клієнтів у Google Maps і Facebook.</p>
+        <p>Кожен випускник отримує іменний диплом.</p>
+        <FutureLink note={NOTE_SOON} class="future-link--start">Про школу</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  /* Full-width document: the licence number is the figure, the text runs below it */
+  .trust__grid { display: grid; gap: var(--sp-5); margin-top: var(--sp-4); }
+  .trust__doc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--sp-2) var(--sp-5);
+    padding-bottom: var(--sp-4);
+    border-bottom: 2px solid var(--color-text);
+  }
+  .trust__doc p, .trust__text p { margin: 0; }
+  .trust__num {
+    font: var(--fw-heavy) clamp(4.5rem, 2rem + 11vw, 11rem)/0.9 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--color-field);
+    white-space: nowrap;
+  }
+  .trust__docmeta { display: grid; gap: var(--sp-1); justify-items: start; padding-bottom: var(--sp-2); }
+  .trust__cap { font-size: var(--fs-lead); font-weight: var(--fw-semi); max-width: 16em; }
+  .trust__text { display: grid; gap: var(--sp-3); justify-items: start; font-size: var(--fs-lead); line-height: 1.5; }
+  @media (min-width: 900px) {
+    .trust__text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--sp-6); align-items: start; }
+    .trust__text p:first-child { grid-row: span 2; }
+  }
+</style>

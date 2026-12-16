@@ -1,0 +1,60 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { FUTURE_PAGES, LEGAL, NOTE_SOON, SOCIALS } from "../lib/data";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<footer class="site-footer">
+  <div class="container foot">
+      <div class="foot__col">
+        <img class="foot__logo" src={`${base}img/logika-mark.svg`} width="129" height="53" alt="Logika" loading="lazy" decoding="async" />
+        <ul class="foot__social" role="list" aria-label="Logika у соцмережах">
+          {SOCIALS.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+        </ul>
+        <p class="foot__copy">© 2026 Logika</p>
+      </div>
+      <div class="foot__col">
+        <h3 class="foot__title">Реквізити</h3>
+        <p>{LEGAL.company}<br />{LEGAL.address}<br />{LEGAL.code}</p>
+      </div>
+      <div class="foot__col">
+        <h3 class="foot__title">Сторінки</h3>
+        <ul class="foot__pages" role="list">
+          {FUTURE_PAGES.map((p) => <li><FutureLink note={NOTE_SOON} class="future-link--start">{p}</FutureLink></li>)}
+        </ul>
+      </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--sp-5); }
+  .foot {
+    display: grid;
+    gap: var(--sp-5);
+    padding-top: var(--sp-5);
+    border-top: var(--line) solid var(--color-rule);
+    font-size: var(--fs-caption);
+    color: var(--color-text-muted);
+  }
+  .foot__col { display: grid; gap: var(--sp-2); align-content: start; justify-items: start; }
+  .foot__col p { margin: 0; line-height: 1.6; }
+  .foot__title { margin: 0; font: var(--fw-semi) var(--fs-body)/1.3 var(--font-body); color: var(--color-text); }
+  .foot__logo { height: 32px; width: auto; }
+  .foot ul { list-style: none; margin: 0; padding: 0; }
+  .foot__social { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); }
+  .foot__social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--color-text);
+    font-weight: var(--fw-semi);
+    text-underline-offset: 0.25em;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .foot__social a:hover { color: var(--color-field); }
+  .foot__pages { display: grid; }
+  .foot__pages :global(.future-link) { min-height: 36px; }
+
+  @media (min-width: 768px) {
+    .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  }
+</style>

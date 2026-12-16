@@ -1,0 +1,151 @@
+---
+import PhoneIcon from "./PhoneIcon.astro";
+import { NAV, PHONE } from "../lib/data";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<header id="header" class="site-header">
+  <div class="container bar">
+    <a class="logo" href="#top">
+      <picture>
+        <img src={`${base}img/logika-mark.svg`} width="129" height="53" alt="Logika — на початок сторінки" fetchpriority="high" />
+      </picture>
+    </a>
+
+    <nav class="nav" aria-label="Розділи сторінки" data-rec="UX-R006">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="contact-link header-phone" href={PHONE.href} data-rec="UX-R001">
+      <PhoneIcon />
+      <span class="header-phone__text num">{PHONE.label}</span>
+    </a>
+    <a class="btn header-cta" href="#trial" data-rec="UX-R001" aria-label="Безкоштовний урок">
+      <span class="header-cta__long">Безкоштовний урок</span>
+      <span class="header-cta__short" aria-hidden="true">Урок безкоштовно</span>
+    </a>
+
+    <details class="menu">
+      <summary class="menu__toggle">
+        <span class="menu__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="visually-hidden">Меню</span>
+      </summary>
+      <div class="menu__panel">
+        <nav aria-label="Розділи сторінки (меню)">
+          <ul>
+            {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="menu__actions">
+          <a class="contact-link num" href={PHONE.href}><PhoneIcon />{PHONE.label}</a>
+          <a class="btn" href="#trial">Записатися на безкоштовний урок</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: var(--line) solid var(--color-rule);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    height: var(--header-h);
+  }
+  .logo { display: inline-flex; align-items: center; min-height: var(--tap); margin-right: auto; flex: none; }
+  .logo img { height: 32px; width: auto; }
+
+  .nav { display: none; }
+  .nav ul, .menu ul { list-style: none; margin: 0; padding: 0; }
+  .nav a, .menu nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--color-text);
+    text-decoration: none;
+    white-space: nowrap;
+    font-weight: var(--fw-semi);
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .nav a:hover, .menu nav a:hover { color: var(--color-field); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+
+  .header-phone {
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    flex: none;
+    color: var(--color-field);
+    text-decoration: none;
+  }
+  @media (max-width: 359.98px) {
+    /* 320 px: the phone stays in the first screen of the hero and in the menu */
+    .header-phone { display: none; }
+  }
+  .header-phone__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .header-cta { min-height: var(--tap); padding-inline: var(--sp-1); font-size: var(--fs-caption); flex: none; }
+  .header-cta__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .menu { flex: none; }
+  .menu__toggle {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius);
+    cursor: pointer;
+    list-style: none;
+    color: var(--color-text);
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__toggle:hover { background: var(--color-rule); }
+  .menu__bars { display: grid; gap: 4px; width: 22px; }
+  .menu__bars span { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform var(--dur-state) var(--ease-out), opacity var(--dur-state) var(--ease-out); }
+  .menu[open] .menu__bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu[open] .menu__bars span:nth-child(2) { opacity: 0; }
+  .menu[open] .menu__bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .menu__panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--sp-3) var(--space) var(--sp-4);
+    background: var(--color-bg);
+    border-bottom: var(--line) solid var(--color-rule);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+  .menu nav a { font-size: var(--fs-lead); width: 100%; }
+  .menu nav li + li { border-top: var(--line) solid var(--color-rule); }
+  .menu__actions { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); }
+
+  @media (min-width: 400px) {
+    .bar { gap: var(--sp-2); }
+    .logo img { height: 38px; }
+    .header-cta { padding-inline: var(--sp-3); }
+  }
+  @media (min-width: 1100px) {
+    .bar { gap: var(--sp-3); }
+    .logo img { height: 40px; }
+    .nav { display: block; margin-right: auto; }
+    .nav ul { display: flex; gap: var(--sp-3); }
+    .nav a { font-size: var(--fs-body); }
+    .header-phone { width: auto; height: auto; min-height: var(--tap); color: var(--color-text); }
+    .header-phone :global(svg) { display: none; }
+    .header-phone__text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    .header-cta { padding-inline: var(--sp-4); font-size: var(--fs-body); }
+    .header-cta__long { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    .header-cta__short { display: none; }
+    .menu { display: none; }
+  }
+  @media (min-width: 1360px) {
+    .logo img { height: 40px; }
+  }
+</style>

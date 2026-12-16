@@ -1,0 +1,62 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { CAMPS, NOTE_SOON, PHONE } from "../lib/data";
+---
+<Section id="camps" class="section camps" label="Табори для дітей 10–16 років">
+  <div class="container camps__grid">
+    <div class="camps__head">
+      <h2 class="h2">Табори для дітей <span class="nowrap">10–16&nbsp;років</span></h2>
+      <p class="muted">Виїзні табори на Закарпатті, у Буковелі, на Ільзі та в Emily Resort. Вартість і програму зміни розповість менеджер.</p>
+    </div>
+    <ul class="camps__list" role="list">
+      {CAMPS.map((c) => (
+        <li class="camp">
+          <p class="camp__dates num">{c.dates}</p>
+          <div class="camp__body">
+            <h3 class="camp__name">{c.name}</h3>
+            <p class="muted">{c.place}, вік 10–16 років</p>
+          </div>
+          <div class="camp__actions">
+            <a class="contact-link" href={PHONE.href}>Дізнатися про місця</a>
+            <FutureLink note={NOTE_SOON}>Детальніше</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .camps__grid { display: grid; gap: var(--sp-5); }
+  .camps__head { display: grid; gap: var(--sp-3); align-content: start; }
+  .camps__head p { margin: 0; max-width: 30em; }
+  .camps__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-text); }
+  .camp {
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--sp-2);
+    border-bottom: var(--line) solid var(--color-rule);
+    border-radius: var(--radius);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .camp:hover { background: var(--color-surface); }
+  .camp p { margin: 0; }
+  .camp__dates {
+    font: var(--fw-heavy) var(--fs-h2)/1 var(--font-display);
+    letter-spacing: var(--track-head);
+    color: var(--color-field);
+    white-space: nowrap;
+  }
+  .camp__body { display: grid; gap: var(--sp-1); }
+  .camp__name { margin: 0; font: var(--fw-semi) var(--fs-h3)/var(--lh-head) var(--font-body); }
+  .camp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); }
+
+  @media (min-width: 900px) {
+    .camp { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto; align-items: center; gap: var(--sp-4); padding-inline: var(--sp-3); }
+    .camp__actions { flex-direction: column; align-items: flex-start; gap: 0; }
+  }
+  @media (min-width: 1100px) {
+    .camps__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-6); }
+  }
+</style>

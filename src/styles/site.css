@@ -1,0 +1,137 @@
+/* Logika: shared components on top of tokens.css (concept.md §5 «Компоненти»). */
+
+.section { padding-block: var(--section-y); }
+/* Neighbouring sections on the same paper share one gap instead of two */
+#courses + #english, #camps + #trust { padding-top: var(--sp-5); }
+.on-field {
+  --focus-ring: var(--color-accent);
+  background: var(--color-field);
+  color: var(--color-on-field);
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-heavy);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-head);
+}
+.h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-head);
+}
+.lead { margin: 0; font-size: var(--fs-lead); line-height: 1.45; max-width: 36em; }
+.muted { color: var(--color-text-muted); }
+.caption { font-size: var(--fs-caption); line-height: 1.4; }
+.num { font-variant-numeric: normal; }
+.nowrap { white-space: nowrap; }
+
+/* Primary button: signal yellow, ink text, radius 8 (from the logo bubble). One per screen. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font: var(--fw-semi) var(--fs-body)/1.2 var(--font-body);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: inset 0 -3px 0 var(--color-field-deep); }
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible { outline-color: var(--focus-ring); }
+.btn[aria-disabled="true"] {
+  background: transparent;
+  color: var(--color-text-muted);
+  box-shadow: inset 0 0 0 var(--line) var(--color-field-edge);
+  cursor: not-allowed;
+  transform: none;
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-field-edge) var(--color-bg); }
+.btn { white-space: nowrap; }
+@media (max-width: 359.98px) {
+  .btn { padding-inline: var(--sp-2); font-size: var(--fs-caption); }
+}
+
+/* Phone and e-mail as text links */
+.contact-link {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tap);
+  font-weight: var(--fw-semi);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--color-rule);
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+}
+.contact-link:hover { color: var(--color-field-deep); text-decoration-color: currentColor; }
+.on-field .contact-link { text-decoration-color: var(--color-on-field-line); }
+.on-field .contact-link:hover { color: var(--color-on-field); text-decoration-color: var(--color-accent); }
+.contact-link svg { flex: none; width: 1.1em; height: 1.1em; }
+
+/* FutureLink: a quiet, inactive link with a note on hover and focus */
+.future-link {
+  color: var(--color-text-muted);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  min-height: var(--tap);
+}
+.on-field .future-link { color: var(--color-on-field-muted); }
+.future-link:focus .future-link__note { opacity: 1; transform: translate(-50%, 0); }
+.future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-weight: var(--fw-regular); }
+.future-link--start .future-link__note[aria-hidden="true"] { left: 0; transform: translate(0, -4px); }
+.future-link--start:hover .future-link__note,
+.future-link--start:focus .future-link__note { transform: translate(0, 0); }
+
+/* Age axis: one 12-column track shared by hero, courses and English (concept.md «Ось 7–17») */
+.axis {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+/* English ladder: the one reveal on the page, steps grow from the age of 7 (concept.md «Рух», 3).
+   The list itself stays in place; only the green fills scale. */
+.js .ladder[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+.js .ladder:not(.is-visible) .lvl__fill { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .js .ladder:not(.is-visible) .lvl__fill { transform: none; }
+}
+
+@media (max-width: 899.98px) {
+  .course .future-link__note[aria-hidden="true"] { left: auto; right: 0; }
+}
+
+/* States set by src/scripts/age.ts (global: the classes are added at runtime) */
+.no-slide .scale__indicator, .cband.no-slide { transition: none; }
+@media (max-width: 899.98px) {
+  .cmap[data-selected] .cgroup:not(.is-on) { display: none; }
+}
+@media (min-width: 900px) {
+  /* Dimmed groups keep readable text (ink-muted on rule ≥ 4.5:1) instead of fading */
+  .cmap[data-selected] .cgroup:not(.is-on) .course { background: var(--color-rule); color: var(--color-text-muted); }
+  .cmap[data-selected] .cgroup:not(.is-on) .course__note,
+  .cmap[data-selected] .cgroup:not(.is-on) .future-link { color: var(--color-text-muted); }
+  .cmap[data-selected] .cgroup:not(.is-on) .cgroup__title,
+  .cmap[data-selected] .cgroup:not(.is-on) .cgroup__en { color: var(--color-text-muted); }
+}
+@media (max-width: 899.98px) {
+  .cities.is-collapsed:not(.is-open):not(.is-filtering) .cities__list { display: none; }
+}
+.js .cities.is-filtering .cities__toggle { display: none; }

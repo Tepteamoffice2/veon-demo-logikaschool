@@ -1,0 +1,67 @@
+---
+import Section from "./Section.astro";
+import { LEVELS } from "../lib/data";
+---
+<Section id="english" class="section english" label="Англійська: рівень за віком">
+  <div class="container">
+    <div class="english__head">
+      <h2 class="h2">Англійська: рівень за віком</h2>
+      <div class="english__aside">
+        <p class="lead">Двічі на тиждень по 90 хвилин, у групі до 10 учнів.</p>
+        <a class="btn" href="#trial" data-direction="en">Безкоштовний урок англійської</a>
+      </div>
+    </div>
+
+    <ol class="ladder" data-reveal role="list" aria-label="Рівні англійської від A0 до B2">
+      {LEVELS.map((l, i) => (
+        <li class="lvl axis" style={`--from:${l.from};--to:${l.to};--i:${i}`}>
+          <span class="lvl__fill" aria-hidden="true"></span>
+          <span class="lvl__text">
+            <span class="lvl__code">{l.code}</span>
+            <span class="lvl__ages num">{l.ages} років</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <div class="ladder__axis axis" aria-hidden="true">
+      <span style="grid-column:1">7</span><span style="grid-column:3">9</span><span style="grid-column:6">12</span><span style="grid-column:9">14</span><span class="end" style="grid-column:12">17</span>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .english__head { display: grid; gap: var(--sp-4); margin-bottom: var(--sp-5); }
+  .english__aside { display: grid; gap: var(--sp-3); justify-items: start; }
+  .english__aside .lead { margin: 0; }
+
+  .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+  .lvl { position: relative; row-gap: var(--sp-1); }
+  .lvl__text { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: baseline; gap: var(--sp-2); }
+  .lvl__code { font: var(--fw-heavy) var(--fs-h3)/1 var(--font-display); letter-spacing: var(--track-head); }
+  .lvl__ages { color: var(--color-text-muted); }
+  .lvl__fill {
+    grid-column: var(--from) / var(--to);
+    grid-row: 2;
+    height: 12px;
+    border-radius: var(--radius);
+    background: var(--color-english);
+    transform-origin: left center;
+    transition: transform 400ms var(--ease-out);
+  }
+  .ladder__axis { margin-top: var(--sp-2); padding-top: var(--sp-1); border-top: 2px solid var(--color-text); font-size: var(--fs-caption); font-weight: var(--fw-semi); }
+  .ladder__axis .end { justify-self: end; }
+
+  /* Reveal of the steps: see site.css (global, the hook classes come from reveal.ts) */
+
+  @media (min-width: 768px) {
+    .english__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: baseline; }
+    .ladder { gap: var(--sp-1); }
+    .lvl__text { grid-column: var(--from) / var(--to); grid-row: 1; z-index: 1; align-self: center; padding: var(--sp-2) var(--sp-3); color: var(--color-text); }
+    .lvl__ages { color: var(--color-text); }
+    .lvl__code { font-size: var(--fs-h2); }
+    .lvl__fill { grid-row: 1; height: auto; min-height: 72px; transition: transform var(--dur) var(--ease-out); transition-delay: calc(var(--i) * 60ms); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lvl__fill { transition: none; }
+  }
+</style>

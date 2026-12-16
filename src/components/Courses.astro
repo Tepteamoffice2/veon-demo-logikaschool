@@ -1,0 +1,157 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { GROUPS, NOTE_SOON } from "../lib/data";
+const total = GROUPS.reduce((n, g) => n + g.courses.length, 0);
+---
+<Section id="courses" class="section courses" label="Курси програмування за віком">
+  <div class="container">
+    <div class="courses__head">
+      <h2 class="h2">Курси програмування за віком</h2>
+      <p class="lead muted">{total} IT-курсів, і кожен відповідає своєму віку. Оберіть вік дитини, щоб побачити, що їй підходить.</p>
+    </div>
+
+    <div class="cmap" data-courses>
+      <div class="cswitch axis" data-age-track role="group" aria-label="Вік дитини">
+        <span class="scale__indicator" aria-hidden="true"></span>
+        {GROUPS.map((g) => (
+          <button type="button" class="cswitch__btn num" data-age={g.key} aria-pressed="false" style={`grid-column:${g.from} / ${g.to}`}>
+            {g.label}<span class="visually-hidden"> років</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cgrid axis">
+        <span class="cband" data-band aria-hidden="true"></span>
+        {GROUPS.map((g) => (
+          <div class="cgroup" id={`age-${g.key}`} data-group={g.key} style={`--from:${g.from};--to:${g.to}`}>
+            <div class="cgroup__head">
+              <h3 class="cgroup__title num">{g.label} років</h3>
+              <p class="cgroup__en">Англійська {g.english}</p>
+            </div>
+            <ul class="cgroup__list" role="list">
+              {g.courses.map((c) => (
+                <li class="course on-field">
+                  <span class="course__name">{c.name}</span>
+                  {c.note && <span class="course__note">{c.note}</span>}
+                  <span class="mini-axis axis" aria-hidden="true"><span style={`grid-column:${g.from} / ${g.to}`}></span></span>
+                  <FutureLink note={NOTE_SOON} class="course__more future-link--start">Детальніше</FutureLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="courses__foot">
+      <a class="btn" href="#trial" data-age-cta>Записатися на безкоштовний урок</a>
+      <p class="muted courses__price">Вартість залежить від формату, пакета від 4 до 40 занять і міста. Її розрахує менеджер.</p>
+      <FutureLink note={NOTE_SOON} class="future-link--start">Усі IT-курси</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .courses__head { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+  .courses__head .lead { max-width: 34em; }
+
+  /* Switch: only with JS (without it every group is listed) */
+  .cswitch { display: none; }
+  :global(.js) .cswitch {
+    display: grid;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 5;
+    isolation: isolate;
+    margin-bottom: var(--sp-4);
+    background: var(--color-bg);
+    border: var(--line) solid var(--color-field-edge);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .cswitch :global(.scale__indicator) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    transform-origin: left center;
+    transform: translateX(calc(var(--ind-s, 0) * 100% / 12)) scaleX(calc(var(--ind-w, 0) / 12));
+    transition: transform var(--dur-state) var(--ease-out);
+  }
+  .cswitch__btn {
+    min-height: 48px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: var(--fw-heavy) 1.125rem/1 var(--font-display);
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .cswitch__btn + .cswitch__btn { border-left: var(--line) solid var(--color-field-edge); }
+  .cswitch__btn:hover { background: var(--color-rule); }
+  .cswitch__btn[aria-pressed="true"] { background: transparent; }
+  .cswitch__btn:active { transform: scale(0.98); }
+  .cswitch__btn:focus-visible { outline-offset: -4px; }
+
+  .cgrid { position: relative; isolation: isolate; row-gap: var(--sp-5); }
+  .cband { display: none; }
+  .cgroup { grid-column: 1 / -1; display: grid; gap: var(--sp-2); align-content: start; }
+  .cgroup__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); }
+  .cgroup__title { margin: 0; font: var(--fw-heavy) var(--fs-h3)/var(--lh-head) var(--font-display); letter-spacing: var(--track-head); }
+  .cgroup__en { margin: 0; color: var(--color-text-muted); }
+  .cgroup__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
+  .course {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--radius);
+  }
+  .course__name { font-weight: var(--fw-semi); line-height: 1.3; }
+  .course__note { grid-column: 1 / -1; grid-row: 2; font-size: var(--fs-caption); color: var(--color-on-field-muted); }
+  .mini-axis { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--color-on-field-wash); overflow: hidden; }
+  .mini-axis span { background: var(--color-accent); border-radius: 3px; }
+  .course :global(.course__more) { grid-column: 2; grid-row: 1; min-height: 0; font-size: var(--fs-caption); }
+
+
+  /* Desktop: a column chart on the 7–17 axis, bars stacked up from the axis line */
+  @media (min-width: 900px) {
+    :global(.js) .cswitch { position: relative; top: auto; }
+    .cswitch__btn { min-height: 52px; font-size: var(--fs-h3); }
+    .cgrid { align-items: end; row-gap: 0; border-bottom: 2px solid var(--color-text); padding-top: var(--sp-5); }
+    .cband {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-accent-wash);
+      border-radius: var(--radius) var(--radius) 0 0;
+      transform-origin: left center;
+      transform: translateX(calc(var(--ind-s, 0) * 100% / 12)) scaleX(calc(var(--ind-w, 0) / 12));
+      transition: transform var(--dur-band) var(--ease-out);
+    }
+    .cgroup {
+      grid-column: var(--from) / var(--to);
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      padding: 0 var(--sp-1) var(--sp-3);
+    }
+    .cgroup__head { display: grid; gap: 0; order: 2; }
+    .cgroup__list { display: flex; flex-direction: column; gap: var(--sp-1); }
+    .course { grid-template-columns: minmax(0, 1fr); min-height: 72px; align-content: center; transition: background-color var(--dur-band) var(--ease-out), color var(--dur-band) var(--ease-out); }
+    .course__note { grid-row: auto; }
+    .mini-axis { display: none; }
+    .course :global(.course__more) { grid-column: 1; grid-row: auto; justify-self: start; }
+  }
+
+  .courses__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-5); }
+  .courses__price { margin: 0; max-width: 34em; }
+  @media (prefers-reduced-motion: reduce) {
+    .cswitch :global(.scale__indicator), .cband, .course { transition: none; }
+  }
+</style>

@@ -1,0 +1,75 @@
+/* Hallmark · shape: шкала 7–17 через всю сторінку · genre: editorial · theme: custom · job: book · idea: "Від 7 до 17: одна шкала росту" · vibe: "впевнено, ясно, по-дитячому тепло, без іграшковості"
+ * paper: #F7F4F9 · accent: #FFD631 · display: Fixel Display · body: Fixel Text · hero: фіолетове поле, H1 + кнопка + телефон, шкала віку з 4 пропорційних відрізків · nav: світла закріплена строка, 6 якорів, телефон, кнопка · footer: світлий, 3 колонки · imagery: none (типографіка і графіка даних; персонаж клієнта в #contacts) · signature: пропорційна шкала 7–17 з жовтим відрізком віку
+ * axes: light/grotesk-heavy/chromatic-yellow · surface: absolute · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (фото шкіл і занять у даних немає), сторінку несуть цифри шкали, смуги курсів і сходинки рівнів як графіка даних */
+/* Hallmark · waive 7b · --color-surface and --color-on-field are #FFFFFF · approved palette of design/concept.md (veon-concept colors include #FFFFFF); white on #602B7A is 9.89:1 */
+/* Hallmark · dismissed 23 · the yellow age indicator fills one segment of a scale at a time (at most 4 of 12 columns, under 5% of a 1440x900 viewport) and is hidden until a choice is made */
+/* Hallmark · dismissed 59 · ten sections are the approved order of design/concept.md (veon-concept sections), each backed by client facts */
+/* Hallmark · dismissed 28a · the LCP element is the hero headline (text); the lazy images are the client character and the footer logo far below the fold */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour */
+  --color-bg: #F7F4F9;          /* paper */
+  --color-surface: #FFFFFF;     /* form fields, panels */
+  --color-text: #24112F;        /* ink */
+  --color-text-muted: #5E4F66;  /* ink-muted */
+  --color-field: #602B7A;       /* brand purple field */
+  --color-field-deep: #4A2160;  /* hover on paper, pressed */
+  --color-on-field: #FFFFFF;
+  --color-on-field-muted: #EADFF0;
+  --color-accent: #FFD631;      /* signal: primary action and selection only */
+  --color-accent-ink: var(--color-text);
+  --color-english: #95C11F;     /* English line, always with ink text */
+  --color-rule: #DCD2E3;
+  --color-field-edge: #8A7A92;
+  --color-on-field-line: color-mix(in srgb, var(--color-on-field) 34%, transparent);
+  --color-on-field-wash: color-mix(in srgb, var(--color-on-field) 9%, transparent);
+  --color-accent-wash: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --focus-ring: var(--color-field);
+
+  /* type */
+  --font-display: "Fixel Display", "Geologica", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Geologica", system-ui, sans-serif;
+  --fs-caption: 0.875rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.25rem;
+  --fs-h3: 1.5625rem;
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-h1: clamp(2rem, 0.6rem + 7.2vw, 4.75rem);
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-body: 1.55;
+  --track-head: -0.02em;
+  --fw-regular: 400;
+  --fw-semi: 600;
+  --fw-heavy: 800;
+
+  /* space (4/8 scale) */
+  --sp-1: 0.5rem;
+  --sp-2: 0.75rem;
+  --sp-3: 1rem;
+  --sp-4: 1.5rem;
+  --sp-5: 2.5rem;
+  --sp-6: 4rem;
+  --sp-7: 6rem;
+  --sp-8: 9rem;
+  --space: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
+  --section-y: clamp(4rem, 3rem + 2.6vw, 7.5rem);
+  --container: 1240px;
+  --header-h: 64px;
+  --tap: 44px;
+
+  /* shape */
+  --radius: 8px;
+  --line: 1px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-micro: 120ms;
+  --dur-state: 220ms;
+  --dur-band: 300ms;
+}
+@media (min-width: 1100px) {
+  :root { --header-h: 76px; }
+}

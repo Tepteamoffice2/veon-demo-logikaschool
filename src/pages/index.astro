@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Courses from "../components/Courses.astro";
+import English from "../components/English.astro";
+import Format from "../components/Format.astro";
+import Trial from "../components/Trial.astro";
+import Camps from "../components/Camps.astro";
+import Trust from "../components/Trust.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { EMAIL, FAQ, LEGAL, SOCIALS } from "../lib/data";
+
+const title = "Програмування та англійська для дітей 7–17 років | Logika";
+const description = "Курси програмування та англійської для дітей 7–17 років у школах 117 міст України та онлайн. Групи до 10 учнів, перший урок безкоштовно. Запис за телефоном.";
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Logika",
+    legalName: LEGAL.company,
+    telephone: "+380931707440",
+    email: EMAIL.label,
+    address: { "@type": "PostalAddress", postalCode: "01011", addressLocality: "Київ", streetAddress: "вул. Рибальська, 13, офіс 3", addressCountry: "UA" },
+    sameAs: SOCIALS.map((s) => s.href),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Courses />
+  <English />
+  <Format />
+  <Trial />
+  <Camps />
+  <Trust />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>
+<script src="../scripts/age.ts"></script>

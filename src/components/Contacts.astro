@@ -1,0 +1,52 @@
+---
+import Section from "./Section.astro";
+import { EMAIL, PHONE } from "../lib/data";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Section id="contacts" class="section contacts" label="Контакти">
+  <div class="container">
+    <div class="contacts__main">
+      <div class="contacts__lead">
+        <h2 class="h2">Контакти</h2>
+        <a class="contacts__phone num" href={PHONE.href}>{PHONE.label}</a>
+        <a class="contact-link" href={EMAIL.href}>{EMAIL.label}</a>
+        <a class="btn" href="#trial">Безкоштовний урок</a>
+      </div>
+      <img class="contacts__char" src={`${base}img/logika-character.svg`} width="97" height="146" alt="" loading="lazy" decoding="async" />
+    </div>
+
+  </div>
+</Section>
+
+<style>
+  :global(.contacts) { padding-bottom: 0; }
+  .contacts__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--sp-4);
+    padding-bottom: var(--sp-6);
+  }
+  .contacts__lead { display: grid; gap: var(--sp-2); justify-items: start; }
+  .contacts__lead .btn { margin-top: var(--sp-2); }
+  .contacts__phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font: var(--fw-heavy) clamp(1.75rem, 1rem + 3vw, 3.5rem)/1.05 var(--font-display);
+    letter-spacing: var(--track-head);
+    color: var(--color-field);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--color-accent);
+    white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .contacts__phone:hover { color: var(--color-field-deep); }
+  .contacts__char { width: 72px; height: auto; }
+
+  @media (min-width: 768px) {
+    .contacts__char { width: 97px; }
+  }
+</style>
